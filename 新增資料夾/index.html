@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>互動學習網站 - 孟昱宏</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ======== 背景：動態漸層 ======== */
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", sans-serif;
+      color: #333;
+      text-align: center;
+      overflow-x: hidden;
+      background: linear-gradient(-45deg, #89f7fe, #66a6ff, #a1c4fd, #c2e9fb);
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ======== 導覽列 ======== */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(8px);
+      padding: 10px 20px;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    nav h1 {
+      font-size: 1.5em;
+      margin: 0;
+      color: #0056b3;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #007bff;
+      text-shadow: 0 0 8px rgba(0, 150, 255, 0.6);
+    }
+
+    .menu-icon {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: #0056b3;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 60px;
+        right: -220px;
+        width: 200px;
+        flex-direction: column;
+        background-color: rgba(255, 255, 255, 0.95);
+        border-radius: 10px 0 0 10px;
+        padding: 20px;
+        box-shadow: -4px 0 15px rgba(0,0,0,0.1);
+        transition: right 0.4s ease;
+      }
+
+      .nav-links.show {
+        right: 0;
+      }
+
+      .menu-icon {
+        display: block;
+      }
+    }
+
+    /* ======== 自我介紹區 ======== */
+    .intro {
+      margin-top: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeInUp 1.2s ease-out;
+    }
+
+    /* ======== 照片特效 ======== */
+    .intro img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      box-shadow: 0 0 25px rgba(0,0,0,0.3);
+      transition: all 0.6s ease;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards;
+      animation-delay: 0.8s;
+    }
+
+    .intro img:hover {
+      transform: scale(1.08) rotate(3deg);
+      box-shadow: 0 0 45px rgba(0, 180, 255, 0.9);
+      filter: brightness(1.1);
+    }
+
+    /* ======== 打字機文字 ======== */
+    #nameText {
+      margin-top: 15px;
+      padding: 10px 25px;
+      font-size: 1.4em;
+      font-weight: bold;
+      border-right: 3px solid #007bff;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      animation: typing 3s steps(30, end) forwards, blink 0.8s infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 240px }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    #nameText:hover {
+      color: #007bff;
+      text-shadow: 0 0 10px rgba(0, 150, 255, 0.8);
+      transform: scale(1.05);
+    }
+
+    /* ======== 按鈕 ======== */
+    .btn {
+      background: #007bff;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 30px;
+      display: inline-block;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      animation: pulse 2.5s infinite ease-in-out;
+    }
+
+    .btn:hover {
+      background: #0056b3;
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 0 25px rgba(0, 150, 255, 0.6);
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 15px rgba(0,150,255,0.3); }
+      50% { box-shadow: 0 0 25px rgba(0,150,255,0.6); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ======== 星光粒子 ======== */
+    .sparkle {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: radial-gradient(circle, #ffffff, transparent);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: sparkleAnim 1.2s ease-out forwards;
+      opacity: 0.9;
+      z-index: 9999;
+    }
+
+    @keyframes sparkleAnim {
+      0% { transform: scale(1) translateY(0); opacity: 1; }
+      50% { opacity: 0.8; }
+      100% { transform: scale(0.2) translateY(-30px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======== 導覽列 ======== -->
+  <nav>
+    <h1>互動學習網站</h1>
+    <div class="menu-icon" id="menuIcon">☰</div>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">首頁</a>
+      <a href="https://hackmd.io/@FDdrE5QzSViBUGvBdkj8jQ/rkBZElv1-g" target="_blank">期中筆記</a>
+      <a href="assignment1.html">每周作業</a>
+      <a href="quiz.html">線上測驗</a>
+    </div>
+  </nav>
+
+  <!-- ======== 主畫面 ======== -->
+  <div class="intro">
+    <img src="images/IMG_3333.jpg" alt="個人照片" id="selfPhoto">
+    <p id="nameText">412737263 孟昱宏</p>
+    <h2 id="subtitle">淡江大學</h2>
+    <a href="quiz.html" class="btn">開始測驗</a>
+  </div>
+
+  <script>
+    // === RWD：漢堡選單控制 ===
+    const menuIcon = document.getElementById("menuIcon");
+    const navLinks = document.getElementById("navLinks");
+    menuIcon.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('show'));
+    });
+
+    // === 滑鼠互動照片效果 ===
+    const photo = document.getElementById("selfPhoto");
+    document.addEventListener("mousemove", (e) => {
+      const x = (window.innerWidth / 2 - e.pageX) / 40;
+      const y = (window.innerHeight / 2 - e.pageY) / 40;
+      photo.style.transform = `rotateY(${x}deg) rotateX(${y}deg) scale(1.05)`;
+    });
+    document.addEventListener("mouseleave", () => {
+      photo.style.transform = "rotateY(0deg) rotateX(0deg) scale(1)";
+    });
+
+    // === 星光粒子效果 ===
+    document.addEventListener("mousemove", (e) => {
+      const sparkle = document.createElement("div");
+      sparkle.classList.add("sparkle");
+      sparkle.style.left = e.pageX + "px";
+      sparkle.style.top = e.pageY + "px";
+      sparkle.style.background = `radial-gradient(circle, hsl(${Math.random() * 360}, 100%, 80%), transparent)`;
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 1200);
+    });
+  </script>
+
+</body>
+</html>

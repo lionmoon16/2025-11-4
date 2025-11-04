@@ -1,0 +1,111 @@
+body {
+  font-family: "Noto Sans TC", sans-serif;
+  margin: 0;
+  background: #f9fafb;
+  color: #333;
+}
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e3a8a;
+  color: #fff;
+  padding: 10px 20px;
+}
+.navbar .logo {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+.nav-links {
+  display: flex;
+  gap: 15px;
+  list-style: none;
+}
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+.hamburger span {
+  background: white;
+  height: 3px;
+  margin: 4px 0;
+  width: 25px;
+  border-radius: 3px;
+}
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background: #1e3a8a;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 180px;
+    border-radius: 5px;
+  }
+  .nav-links.show {
+    display: flex;
+    animation: slideDown 0.3s ease;
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hamburger {
+    display: flex;
+  }
+}
+.content {
+  text-align: center;
+  padding: 60px 20px;
+}
+.quiz-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 24px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+}
+.quiz-button:hover {
+  background: #1e40af;
+}
+.quiz-container {
+  max-width: 600px;
+  margin: 60px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+#options button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #f3f4f6;
+  cursor: pointer;
+  text-align: left;
+}
+#options button:hover {
+  background: #e5e7eb;
+}
+#next-btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.hidden { display: none; }
